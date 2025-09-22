@@ -10,13 +10,14 @@ import com.example.textmover.data.TextElement
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import java.util.*
 
 class DrawingViewModel : ViewModel() {
     private val _state = MutableStateFlow(DrawingState())
     val state: StateFlow<DrawingState> = _state.asStateFlow()
 
-    private val undoStack = java.util.Stack<DrawingState>()
-    private val redoStack = java.util.Stack<DrawingState>()
+    private val undoStack = Stack<DrawingState>()
+    private val redoStack = Stack<DrawingState>()
 
     private fun pushToUndoStack() {
         undoStack.push(_state.value)
